@@ -168,7 +168,7 @@
   <div class="tiles">
     <div class="tile"><b class="good">4.06</b><span>Google Play, every review</span></div>
     <div class="tile"><b class="down">2.83</b><span>Google Play, written reviews only</span></div>
-    <div class="tile"><b class="down">2.10</b><span>App Store — never merge the two</span></div>
+    <div class="tile"><b class="down">2.10</b><span>App Store, shown separately</span></div>
     <div class="tile"><b>50%</b><span>of written reviews name no problem</span></div>
     <div class="tile"><b class="mono down" style="font-size:24px;padding-top:6px">5.4.2</b><span>the release where it breaks</span></div>
   </div>
@@ -508,9 +508,9 @@
       svg.appendChild(txt(g.toFixed(1),{x:L-10,y:y(g)+7,"text-anchor":"end",fill:css("--faint"),"font-size":17,"font-family":MONO}));
     }
 
-    // the break sits inside the 5.4 column
-    const bx = L + 3.5*bw;
-    svg.appendChild(el("line",{x1:bx,x2:bx,y1:T-16,y2:H-B,stroke:css("--red"),"stroke-width":1.5,"stroke-dasharray":"4 4",opacity:.7}));
+    // the break sits inside the 5.4 column; the line stops above that bar's score label
+    const breakAt = 3, bx = L + (breakAt+0.5)*bw;
+    svg.appendChild(el("line",{x1:bx,x2:bx,y1:T-16,y2:y(TRAINS[breakAt].avg)-30,stroke:css("--red"),"stroke-width":1.5,"stroke-dasharray":"4 4",opacity:.7}));
     svg.appendChild(txt("5.4.2",{x:bx-6,y:T-22,"text-anchor":"end",fill:css("--red"),"font-size":17,"font-family":MONO,"font-weight":500}));
 
     TRAINS.forEach((d,i)=>{
